@@ -1,0 +1,10 @@
+# LCR Sweep
+
+> LCR Sweep is a free Windows 10/11 desktop application for automated GPIB frequency-sweep impedance measurements (42 Hz to 5 MHz) with the Hioki 3532-50 LCR HiTESTER, featuring 1-click open/short fixture compensation, live Bode and Nyquist plotting, deterministic dielectric spectroscopy (permittivity, Havriliak–Negami, Cole–Cole, Jonscher, and Arrhenius fitting), and Crossref-verified AI literature comparison.
+
+Canonical LLM Index: https://arshadthottappali.github.io/LCR-meter-/llms.txt
+Full Technical Reference: https://arshadthottappali.github.io/LCR-meter-/llms-full.txt
+Website: https://arshadthottappali.github.io/LCR-meter-/
+Interactive Manual: https://arshadthottappali.github.io/LCR-meter-/manual.html
+GitHub Repository: https://github.com/arshadthottappali/LCR-meter-
+Latest Release: https://github.com/arshadthottappali/LCR-meter-/releases/latest

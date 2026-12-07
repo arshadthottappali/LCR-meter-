@@ -1,0 +1,69 @@
+name: Deploy GitHub Pages Website
+
+on:
+  push:
+    branches:
+      - main
+      - master
+      - claude/fervent-ritchie-soc8sr
+    paths:
+      - "docs/**"
+      - "lcr_app/help/manual.html"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify SEO, GEO, and LLM indexing artifacts
+        run: |
+          for required_file in \
+            docs/.nojekyll \
+            docs/index.html \
+            docs/manual.html \
+            docs/styles.css \
+            docs/script.js \
+            docs/llms.txt \
+            docs/.well-known/llms.txt \
+            docs/llms-full.txt \
+            docs/software-metadata.json \
+            docs/robots.txt \
+            docs/sitemap.xml \
+            docs/og-card.png \
+            docs/favicon.svg; do
+            test -f "$required_file" || { echo "Missing $required_file"; exit 1; }
+          done
+          python3 -m json.tool docs/software-metadata.json > /dev/null
+          echo "All SEO, GEO, and LLM index endpoints verified."
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload static site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "./docs"
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build-and-verify
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,33 @@
+# LCR Sweep
+
+> LCR Sweep is a free Windows 10/11 desktop application for automated GPIB frequency-sweep impedance measurements (42 Hz to 5 MHz) with the Hioki 3532-50 LCR HiTESTER, featuring 1-click open/short fixture compensation, live Bode and Nyquist plotting, deterministic dielectric spectroscopy (permittivity, Havriliak–Negami, Cole–Cole, Jonscher, and Arrhenius fitting), and Crossref-verified AI literature comparison.
+
+## Quick Facts
+
+- **Software Name:** LCR Sweep
+- **Latest Windows Release:** v1.2.1 (standalone `LCRSweep.exe`, no Python installation required; source tree at v1.3.0)
+- **Author:** Arshad (`arshadthottappali`)
+- **Platform:** Windows 10 and Windows 11 (x64 standalone executable); cross-platform source execution via Python 3.10+ (`PySide6`, `pyqtgraph`, `numpy`, `scipy`)
+- **Target Instrument:** Hioki 3532-50 LCR HiTESTER fitted with the Hioki 9518-01 GP-IB interface board (plus a built-in software simulator for offline evaluation and CSV import from any impedance analyzer)
+- **Supported USB-GPIB Adapters:**
+  - Keithley KUSB-488 / KUSB-488A / KUSB-488B (direct `gpib488.dll` or VISA)
+  - National Instruments GPIB-USB-HS, PCI-GPIB, PCIe-GPIB (`ni4882.dll` via NI-488.2 or NI-VISA)
+  - Keysight / Agilent 82357B (via Keysight IO Libraries Suite / VISA `GPIB0::<addr>::INSTR`)
+- **Frequency Range:** 42 Hz to 5 MHz (logarithmic, linear, or custom SI lists such as `100, 1k, 2.5M`)
+- **Measured & Derived Parameters (14 total):** `|Z|`, `θ`, `Rs`, `X`, `Ls`, `Cs`, `Rp`, `Lp`, `Cp`, `|Y|`, `G`, `B`, `D (tan δ)`, `Q`
+- **Dielectric & Material Analysis:** Complex permittivity (`ε'`, `ε''`), loss tangent (`tan δ`), AC conductivity (`σ'`), electric modulus (`M'`, `M''`), Havriliak–Negami / Cole–Cole relaxation + DC conductivity fits, Jonscher universal power law, Arrhenius activation energy (`Ea`), and 8 automated thin-film data-quality diagnostics
+- **Zero-Hallucination AI Literature Comparison:** Optional free Google Gemini integration querying OpenAlex and Semantic Scholar; extracted numerical values are kept only if verbatim sentences exist in retrieved abstracts, and every DOI is verified against Crossref before generating `.docx`, `.html`, `.md`, and `.bib` reports
+- **License:** Free of charge for personal, academic, teaching, and commercial laboratory measurements (proprietary source; Copyright © 2026 arshadthottappali; bundles LGPL-3.0 PySide6/Qt and permissive MIT/BSD/PSF libraries)
+
+## Primary Resources
+
+- [Official Website & Interactive Impedance Simulator](https://arshadthottappali.github.io/LCR-meter-/): Product overview, interactive 42 Hz – 5 MHz Bode/Nyquist simulator, hardware driver selector, mathematical formulas, and FAQ.
+- [Complete Technical Reference for LLMs (`llms-full.txt`)](https://arshadthottappali.github.io/LCR-meter-/llms-full.txt): Exhaustive single-file Markdown documentation containing all equations, GPIB SCPI commands, CSV schemas, dielectric models, and troubleshooting guides.
+- [Interactive User Manual (19 Chapters)](https://arshadthottappali.github.io/LCR-meter-/manual.html): Full offline-capable engineering manual covering 4-terminal Kelvin connections, fixture calibration, component measurement recipes, and interactive calculators.
+- [Machine-Readable Software Metadata (`software-metadata.json`)](https://arshadthottappali.github.io/LCR-meter-/software-metadata.json): Structured JSON metadata describing releases, checksums, supported hardware, and capabilities.
+
+## Downloads & Source Code
+
+- [Latest Windows Standalone Release (v1.2.1)](https://github.com/arshadthottappali/LCR-meter-/releases/latest): Direct download for `LCRSweep-1.2.1-windows.zip` (`SHA-256: 4995218c0efb26e353ce4e57c276f15991f84a1e2b08648514cf4b533d58eeb4`).
+- [GitHub Repository](https://github.com/arshadthottappali/LCR-meter-): Source code (`lcr_app/`), GPIB JSON command profile (`lcr_app/instrument/commands_3532_50.json`), packaging scripts, and automated `pytest` test suite.
+- [README Documentation](https://github.com/arshadthottappali/LCR-meter-#readme): Installation, first measurement walkthrough, and developer instructions.

@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LCR Sweep — Hioki 3532-50 GPIB Frequency Sweep &amp; Dielectric Spectroscopy Software for Windows</title>
+  <meta name="description" content="Free Windows 10/11 application for automated 42 Hz – 5 MHz GPIB frequency sweeps on the Hioki 3532-50 LCR HiTESTER. Includes open/short calibration, live Bode &amp; Nyquist plots, Havriliak–Negami / Cole–Cole dielectric fitting, and Crossref-verified literature reports.">
+  <meta name="keywords" content="Hioki 3532-50 software, LCR meter frequency sweep, GPIB LCR software Windows, Keithley KUSB-488A, NI-488.2 GPIB-USB-HS, Keysight 82357B VISA, Hioki 9518-01 GPIB, impedance spectroscopy software, dielectric spectroscopy, Cole-Cole fit, Havriliak-Negami relaxation, open short fixture compensation">
+  <meta name="author" content="Arshad (arshadthottappali)">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#124e96">
+
+  <link rel="canonical" href="https://arshadthottappali.github.io/LCR-meter-/">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://arshadthottappali.github.io/LCR-meter-/sitemap.xml">
+
+  <!-- LLM & Machine-Readable Discovery Links (llmstxt.org standard) -->
+  <link rel="alternate" type="text/markdown" title="LLM Index (llms.txt)" href="https://arshadthottappali.github.io/LCR-meter-/llms.txt">
+  <link rel="alternate" type="text/markdown" title="Complete Technical Reference for LLMs (llms-full.txt)" href="https://arshadthottappali.github.io/LCR-meter-/llms-full.txt">
+  <link rel="alternate" type="application/json" title="Software Metadata JSON" href="https://arshadthottappali.github.io/LCR-meter-/software-metadata.json">
+
+  <!-- Open Graph / Social / Academic Forum Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LCR Sweep">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://arshadthottappali.github.io/LCR-meter-/">
+  <meta property="og:title" content="LCR Sweep — Hioki 3532-50 GPIB Frequency Sweep &amp; Dielectric Analysis">
+  <meta property="og:description" content="Standalone Windows 10/11 application for 42 Hz – 5 MHz impedance sweeps, open/short fixture calibration, live Bode &amp; Nyquist plots, Havriliak–Negami fitting, and Crossref-verified dielectric reports.">
+  <meta property="og:image" content="https://arshadthottappali.github.io/LCR-meter-/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LCR Sweep impedance and dielectric spectroscopy application overview (42 Hz to 5 MHz)">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LCR Sweep — Hioki 3532-50 GPIB Frequency Sweep &amp; Dielectric Analysis">
+  <meta name="twitter:description" content="Free standalone Windows software for Hioki 3532-50 GPIB frequency sweeps (42 Hz – 5 MHz), open/short compensation, Cole–Cole dielectric fitting, and verified literature reports.">
+  <meta name="twitter:image" content="https://arshadthottappali.github.io/LCR-meter-/og-card.png">
+
+  <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css">
+
+  <!-- Comprehensive Schema.org JSON-LD Graph for SEO, GEO & Knowledge Graph Grounding -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://arshadthottappali.github.io/LCR-meter-/#website",
+        "url": "https://arshadthottappali.github.io/LCR-meter-/",
+        "name": "LCR Sweep",
+        "description": "Automated GPIB frequency-sweep impedance measurement and dielectric spectroscopy software for the Hioki 3532-50 LCR HiTESTER.",
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://arshadthottappali.github.io/LCR-meter-/#author"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://arshadthottappali.github.io/LCR-meter-/#author",
+        "name": "Arshad",
+        "alternateName": "arshadthottappali",
+        "url": "https://github.com/arshadthottappali",
+        "sameAs": [
+          "https://github.com/arshadthottappali"
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://arshadthottappali.github.io/LCR-meter-/#webpage",
+        "url": "https://arshadthottappali.github.io/LCR-meter-/",
+        "name": "LCR Sweep — Hioki 3532-50 GPIB Frequency Sweep & Dielectric Spectroscopy Software",
+        "isPartOf": {
+          "@id": "https://arshadthottappali.github.io/LCR-meter-/#website"
+        },
+        "about": [
+          {
+            "@type": "Thing",
+            "name": "LCR meter",
+            "sameAs": "https://www.wikidata.org/wiki/Q1797932"
+          },
+          {
+            "@type": "Thing",
+            "name": "Dielectric spectroscopy",
+            "sameAs": "https://www.wikidata.org/wiki/Q902095"
+          },
+          {
+            "@type": "Thing",
+            "name": "Electrical impedance",
+            "sameAs": "https://www.wikidata.org/wiki/Q179018"
+          },
+          {
+            "@type": "Thing",
+            "name": "IEEE-488 (GPIB)",
+            "sameAs": "https://www.wikidata.org/wiki/Q672620"
+          },
+          {
+            "@type": "Thing",
+            "name": "Havriliak–Negami relaxation",
+            "sameAs": "https://www.wikidata.org/wiki/Q5684118"
+          }
+        ],
+        "datePublished": "2026-11-24",
+        "dateModified": "2026-12-07",
+        "inLanguage": "en",
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": [
+            "#hero-title",
+            "#geo-summary",
+            "#specifications"
+          ]
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://arshadthottappali.github.io/LCR-meter-/#software",
+        "name": "LCR Sweep",
+        "alternateName": "LCR Sweep for Hioki 3532-50",
+        "applicationCategory": "ScientificApplication",
+        "applicationSubCategory": "Impedance & Dielectric Spectroscopy Control Software",
+        "operatingSystem": "Windows 10, Windows 11",
+        "softwareVersion": "1.2.1",
+        "datePublished": "2026-11-24",
+        "downloadUrl": "https://github.com/arshadthottappali/LCR-meter-/releases/download/v1.2.1/LCRSweep-1.2.1-windows.zip",
+        "installUrl": "https://github.com/arshadthottappali/LCR-meter-/releases/latest",
+        "releaseNotes": "https://github.com/arshadthottappali/LCR-meter-/releases/tag/v1.2.1",
+        "softwareHelp": {
+          "@type": "CreativeWork",
+          "name": "LCR Sweep Interactive User Manual",
+          "url": "https://arshadthottappali.github.io/LCR-meter-/manual.html"
+        },
+        "screenshot": [
+          "https://arshadthottappali.github.io/LCR-meter-/screenshot.png",
+          "https://arshadthottappali.github.io/LCR-meter-/research_tab.png",
+          "https://arshadthottappali.github.io/LCR-meter-/report_example.png"
+        ],
+        "fileSize": "64.8 MB",
+        "requirements": "Windows 10 or Windows 11 (x64); optional USB-GPIB driver for Keithley KUSB-488A, NI GPIB-USB-HS (NI-488.2), or Keysight 82357B (VISA) when connecting to a real Hioki 3532-50 with 9518-01 GP-IB interface.",
+        "featureList": [
+          "Automated 42 Hz to 5 MHz GPIB frequency sweeps on the Hioki 3532-50 LCR HiTESTER",
+          "Direct GPIB DLL (gpib488.dll / ni4882.dll) and VISA transport without requiring LabVIEW",
+          "14 derived impedance parameters (|Z|, theta, Rs, X, Ls, Cs, Rp, Lp, Cp, |Y|, G, B, D, Q)",
+          "One-button point-by-point software Open/Short fixture compensation preserving raw readings",
+          "Crash-safe point-by-point CSV autosave and multi-run Excel (.xlsx) export",
+          "Live dual logarithmic Bode plots and Nyquist (Z' vs -Z'') locus plots",
+          "Built-in hardware simulator and external CSV column mapper for any impedance analyzer",
+          "Deterministic dielectric permittivity, Havriliak–Negami, Cole–Cole, Jonscher, and Arrhenius fitting",
+          "8 automated thin-film quality checks (ITO series resistance RC corner, electrode polarization, stray capacitance)",
+          "Optional Gemini literature search via OpenAlex and Semantic Scholar with verbatim quote verification and Crossref DOI checks"
+        ],
+        "author": {
+          "@id": "https://arshadthottappali.github.io/LCR-meter-/#author"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        }
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://arshadthottappali.github.io/LCR-meter-/#source",
+        "name": "LCR Sweep Repository",
+        "codeRepository": "https://github.com/arshadthottappali/LCR-meter-",
+        "programmingLanguage": "Python",
+        "runtimePlatform": "Python 3.10+ / PySide6",
+        "targetProduct": {
+          "@id": "https://arshadthottappali.github.io/LCR-meter-/#software"
+        },
+        "author": {
+          "@id": "https://arshadthottappali.github.io/LCR-meter-/#author"
+        }
+      },
+      {
+        "@type": "HowTo",
+        "@id": "https://arshadthottappali.github.io/LCR-meter-/#howto-sweep",
+        "name": "How to Run a Calibrated Frequency Sweep on the Hioki 3532-50 in Windows 10/11",
+        "description": "Step-by-step workflow to connect a Hioki 3532-50 LCR HiTESTER via USB-GPIB, apply open/short fixture compensation, and record a crash-safe CSV frequency sweep.",
+        "totalTime": "PT3M",
+        "tool": [
+          { "@type": "HowToTool", "name": "Hioki 3532-50 LCR HiTESTER with 9518-01 GP-IB board" },
+          { "@type": "HowToTool", "name": "USB-GPIB adapter (Keithley KUSB-488A, NI GPIB-USB-HS, or Keysight 82357B)" },
+          { "@type": "HowToTool", "name": "LCR Sweep standalone Windows application (LCRSweep.exe)" }
+        ],
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Unzip and launch LCRSweep.exe",
+            "text": "Download LCRSweep-1.2.1-windows.zip from GitHub Releases, extract the folder (e.g. C:\\LCRSweep), and run LCRSweep.exe. No Python installation is required."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Scan and connect over GPIB DLL or VISA",
+            "text": "Select GPIB DLL (for Keithley KUSB-488A or NI-488.2) or VISA (for Keysight 82357B), click Scan to detect the meter's GPIB address, and click Connect to verify *IDN? returns HIOKI,3532,50."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Configure frequency span and signal level",
+            "text": "Enter start and stop frequencies between 42 Hz and 5 MHz (e.g. 100 to 5M), select logarithmic spacing, and configure level mode (V, CV, or CC), speed (FAST, NORMAL, SLOW, or SLOW2), and averaging."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 4,
+            "name": "Perform Open + Short fixture compensation",
+            "text": "Click Calibrate fixture (open + short) without the sample: measure step 1 with open clips and step 2 with shorted terminals at the exact sweep frequencies and signal level."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 5,
+            "name": "Mount sample and start sweep",
+            "text": "Insert the DUT, enter sample metadata (name, operator, temperature), and click Start sweep. Every point is plotted live and auto-saved immediately to CSV."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://arshadthottappali.github.io/LCR-meter-/#faqpage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need LabVIEW, NI-VISA, or Python installed to use LCR Sweep on Windows?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The Windows release (LCRSweep-1.2.1-windows.zip) is a self-contained standalone executable requiring neither Python nor LabVIEW. When using Keithley KUSB-488/488A/488B or National Instruments GPIB-USB-HS adapters, LCR Sweep talks directly to the vendor GPIB DLL (gpib488.dll or ni4882.dll) so NI-VISA is not required either. VISA is supported as an option for Keysight 82357B and VISA-based laboratories."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which USB-GPIB adapters work with the Hioki 3532-50 and LCR Sweep?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "LCR Sweep supports Keithley KUSB-488, KUSB-488A, and KUSB-488B (via GPIB DLL or VISA), National Instruments GPIB-USB-HS and PCI/PCIe-GPIB (via NI-488.2 DLL or NI-VISA), and Keysight/Agilent 82357B (via Keysight IO Libraries Suite VISA). Your Hioki 3532-50 must have the 9518-01 GP-IB interface board fitted in its rear option slot."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why can't the Hioki 3532-50 store a frequency sweep in its own internal memory?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Hioki 3532-50 internal panel memory stores instrument setups only and has no buffer for multi-frequency sweep data. Measuring live from a PC over GPIB is the fastest and only way to capture a frequency sweep; LCR Sweep runs acquisition in a background thread and writes each point immediately to disk."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does open and short fixture calibration work in LCR Sweep?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "LCR Sweep guides you through measuring the empty fixture (Z_open) and shorted fixture (Z_short) at the exact frequency list and test voltage of your sweep. It computes series residual impedance Zs = Z_short and stray admittance Yo = 1 / (Z_open - Z_short), then corrects each sample point via Z_dut = (Z_meas - Zs) / (1 - (Z_meas - Zs) * Yo). Both corrected parameters and raw meter readings (Z_raw_ohm, theta_raw_deg) are saved in the CSV."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use LCR Sweep for dielectric permittivity and Cole–Cole fitting without a Hioki meter?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Choose Simulator (no hardware) to explore frequency sweeps offline, or open the Research & Analysis tab and click Import other file to map CSV columns (Cp & D, Cs & D, Cp & Rp, |Z| & theta, Z' & Z'', or epsilon' & epsilon'') exported from any LCR meter or impedance analyzer."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the AI literature comparison avoid hallucinated values and fake references?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "First, every numerical table, permittivity curve, and Havriliak–Negami / Cole–Cole fit is computed locally by deterministic Python code, never by an LLM. Second, literature papers are retrieved from real scientific databases (OpenAlex and Semantic Scholar), and any numerical value extracted by Gemini is kept only if Gemini quotes the exact sentence from the abstract and deterministic Python substring matching verifies that sentence exists verbatim. Third, every cited DOI is validated against Crossref, and unverified citations are stripped automatically."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How fast is a 51-point frequency sweep on a real Hioki 3532-50?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Meter gate times are 5 ms (FAST), 21 ms (NORMAL), 72 ms (SLOW), and 140 ms (SLOW2), with 1–2 ms GPIB overhead. Including frequency settling delay and auto-ranging on a physical Hioki 3532-50, NORMAL mode measures at 0.25–0.6 s per point, completing a 51-point logarithmic sweep in 15 to 30 seconds."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is LCR Sweep free for academic and commercial laboratory use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Under the LCR Sweep license, you may download, install, and use the released program free of charge for your own measurements in academic research, university teaching, and commercial R&D or QA laboratories."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://arshadthottappali.github.io/LCR-meter-/#breadcrumbs",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "LCR Sweep",
+            "item": "https://arshadthottappali.github.io/LCR-meter-/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main technical content</a>
+
+  <!-- Sticky Precision Instrument Navigation -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="./" aria-label="LCR Sweep Home">
+        <span class="brand-mark" aria-hidden="true">Z(ω)</span>
+        <span class="brand-text">
+          <span class="brand-name">LCR Sweep</span>
+          <span class="brand-sub">HIOKI 3532-50 · 42 Hz – 5 MHz</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary sections">
+        <a href="#simulator">Simulator</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#hardware">Hardware &amp; GPIB</a>
+        <a href="#equations">Equations</a>
+        <a href="#research">Dielectric &amp; AI</a>
+        <a href="#faq">FAQ</a>
+        <a href="./manual.html">Manual</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="llm-index-chip" href="./llms.txt" title="Machine-readable index for LLMs and AI search agents">llms.txt</a>
+        <button id="theme-toggle-btn" class="icon-btn" type="button" aria-label="Switch to dark instrument theme" title="Toggle light / dark instrument theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+        <a id="btn-download-nav" class="btn btn-primary btn-sm" href="https://github.com/arshadthottappali/LCR-meter-/releases/latest">
+          Download v1.2.1
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero & GEO Direct-Answer Entity Capsule -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <span class="hero-eyebrow">WINDOWS 10/11 STANDALONE · IEEE-488.2 GPIB · DIELECTRIC SPECTROSCOPY</span>
+        <h1 id="hero-title">Automated GPIB Frequency-Sweep Impedance &amp; Dielectric Analysis for the Hioki 3532-50</h1>
+
+        <p id="geo-summary" class="hero-lead">
+          <strong>LCR Sweep</strong> is a free Windows desktop application that controls a <strong>Hioki 3532-50 LCR HiTESTER</strong> across <strong>42 Hz to 5 MHz</strong> over USB-GPIB (Keithley KUSB-488A, NI-488.2, or Keysight VISA) without LabVIEW or Python. It applies point-by-point open/short fixture compensation, plots live Bode and Nyquist curves, saves crash-safe CSV and Excel files, fits <strong>Havriliak–Negami / Cole–Cole</strong> dielectric models, and writes Crossref-verified scientific reports.
+        </p>
+
+        <div class="hero-cta-row">
+          <a id="btn-download-hero" class="btn btn-primary" href="https://github.com/arshadthottappali/LCR-meter-/releases/download/v1.2.1/LCRSweep-1.2.1-windows.zip">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Download for Windows (v1.2.1 .zip)
+          </a>
+          <a id="btn-manual-hero" class="btn btn-secondary" href="./manual.html">
+            Read Interactive User Manual
+          </a>
+          <a id="btn-github-hero" class="btn btn-ghost" href="https://github.com/arshadthottappali/LCR-meter-">
+            View GitHub Repository
+          </a>
+        </div>
+
+        <div class="hero-release-meta">
+          <span><strong>Standalone x64:</strong> 64.8 MB · No Python or LabVIEW needed</span>
+          <span>SHA-256: <code>4995218c0efb26e353ce4e57c276f15991f84a1e2b08648514cf4b533d58eeb4</code>
+            <button id="btn-copy-sha" class="copy-inline-btn" type="button" data-copy-text="4995218c0efb26e353ce4e57c276f15991f84a1e2b08648514cf4b533d58eeb4">Copy</button>
+          </span>
+          <span>No meter handy? Choose <strong>Simulator (no hardware)</strong> or import any CSV.</span>
+        </div>
+
+        <!-- Quantitative Instrument Metrics -->
+        <div class="spec-strip" role="region" aria-label="Key technical specifications">
+          <div class="spec-cell">
+            <div class="spec-val">42 Hz – 5 MHz</div>
+            <div class="spec-lbl">Log, linear, or custom SI frequency lists (<code>100</code>, <code>1k</code>, <code>2.5M</code>)</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-val">14 Parameters</div>
+            <div class="spec-lbl"><code>|Z|</code>, <code>θ</code>, <code>Rs</code>, <code>X</code>, <code>Ls</code>, <code>Cs</code>, <code>Rp</code>, <code>Lp</code>, <code>Cp</code>, <code>|Y|</code>, <code>G</code>, <code>B</code>, <code>D</code>, <code>Q</code></div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-val">15 – 30 s</div>
+            <div class="spec-lbl">Typical 51-point auto-ranged sweep in NORMAL speed (5 ms min gate)</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-val">0 Fake DOIs</div>
+            <div class="spec-lbl">Verbatim abstract quote matching + automated Crossref DOI validation</div>
+          </div>
+        </div>
+
+        <!-- Tabbed Real Application Screenshot Showcase -->
+        <div class="showcase-panel">
+          <div class="showcase-bar">
+            <div class="showcase-tabs" role="tablist" aria-label="Application views">
+              <button id="tab-btn-sweep" class="showcase-tab" role="tab" type="button" aria-selected="true" aria-controls="stage-sweep">
+                1. Measurement &amp; Live Plots
+              </button>
+              <button id="tab-btn-research" class="showcase-tab" role="tab" type="button" aria-selected="false" aria-controls="stage-research">
+                2. Dielectric Research &amp; Cole–Cole Fit
+              </button>
+              <button id="tab-btn-report" class="showcase-tab" role="tab" type="button" aria-selected="false" aria-controls="stage-report">
+                3. Generated Scientific Report (.docx / HTML)
+              </button>
+            </div>
+            <span class="showcase-status">LCRSweep.exe · Windows 10/11 Native Qt6 GUI</span>
+          </div>
+
+          <figure id="stage-sweep" class="showcase-stage" role="tabpanel" aria-labelledby="tab-btn-sweep">
+            <img src="./screenshot.png" width="1600" height="900" fetchpriority="high" alt="LCR Sweep main measurement window showing GPIB connection controls, 100 Hz to 5 MHz logarithmic sweep settings, and overlaid dual logarithmic plots of |Z| and parallel capacitance Cp for a 100 nF capacitor and a Debye relaxation dielectric sample.">
+            <figcaption class="showcase-caption">
+              <span><strong>Measurement workspace:</strong> Overlay live sweeps with historical CSV runs, switch Y-axes on the fly, inspect Nyquist (Z′ vs −Z″) loci, and auto-save every point as soon as it is triggered.</span>
+              <a href="./manual.html#quick">See 5-minute quickstart →</a>
+            </figcaption>
+          </figure>
+
+          <figure id="stage-research" class="showcase-stage" role="tabpanel" aria-labelledby="tab-btn-research" hidden>
+            <img src="./research_tab.png" width="1600" height="920" loading="lazy" alt="LCR Sweep Research and Analysis tab displaying interactive thin-film MIM electrode overlap diagram, PubChem chemical lookup, real permittivity Cole-Cole relaxation curve fit, and transparent AI literature comparison log.">
+            <figcaption class="showcase-caption">
+              <span><strong>Research &amp; Analysis workspace:</strong> Interactive sample geometry SVG (MIM thin-film, pellet, IDE, liquid cell), deterministic Havriliak–Negami / Cole–Cole fitting, and OpenAlex + Semantic Scholar literature comparison.</span>
+              <a href="#research">Explore verification pipeline →</a>
+            </figcaption>
+          </figure>
+
+          <figure id="stage-report" class="showcase-stage" role="tabpanel" aria-labelledby="tab-btn-report" hidden>
+            <img src="./report_example.png" width="1100" height="1800" loading="lazy" alt="Generated dielectric characterisation report showing sample geometry tables, multi-frequency permittivity results, Cole-Cole relaxation parameters, and Crossref-verified citations.">
+            <figcaption class="showcase-caption">
+              <span><strong>Publication-ready output:</strong> Exported simultaneously as Microsoft Word (<code>report.docx</code>), single-file HTML with embedded figures, Markdown, and BibTeX (<code>references.bib</code>) — with or without AI commentary.</span>
+              <a href="https://github.com/arshadthottappali/LCR-meter-#research--analysis-tab">Read report specification →</a>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Live 42 Hz – 5 MHz Impedance & Dielectric Simulator -->
+    <section id="simulator" class="section section-alt" aria-labelledby="sim-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">INTERACTIVE 42 Hz – 5 MHz ENGINE PREVIEW</span>
+          <h2 id="sim-heading">Explore Derived Impedance &amp; Dielectric Relaxation Live</h2>
+          <p class="section-desc">
+            Test the exact complex-impedance derivation engine used in <code>lcr_app/core/params.py</code> across the Hioki 3532-50's 42 Hz – 5 MHz span. Switch physical device models, adjust material or parasitic parameters, and scrub across frequencies to inspect simultaneous Bode and Nyquist responses.
+          </p>
+        </div>
+
+        <div class="sim-workbench">
+          <div class="sim-toolbar">
+            <div class="control-group">
+              <label for="sim-dut-select">Simulated Device / Sample (DUT)</label>
+              <select id="sim-dut-select">
+                <option value="cole_cole">Thin-Film Polymer Dielectric (Cole–Cole + ITO)</option>
+                <option value="mlcc">1 µF MLCC Capacitor (ESR &amp; Self-Resonance)</option>
+                <option value="rc_semicircle">Bulk Ceramic Pellet / Ionic Cell (Nyquist Semicircle)</option>
+                <option value="inductor">47 µH Power Inductor (Winding R + Stray Cp)</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label for="sim-y1-select">Left Bode Axis (Solid Cobalt)</label>
+              <select id="sim-y1-select">
+                <option value="eps1">ε′ (real permittivity)</option>
+                <option value="Z">|Z| (impedance magnitude)</option>
+                <option value="Cp">Cp (parallel capacitance)</option>
+                <option value="Cs">Cs (series capacitance)</option>
+                <option value="Rs">Rs (series resistance)</option>
+                <option value="Q">Q (quality factor)</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label for="sim-y2-select">Right Bode Axis (Dashed Copper)</label>
+              <select id="sim-y2-select">
+                <option value="eps2">ε″ (dielectric loss)</option>
+                <option value="theta">θ (phase angle °)</option>
+                <option value="D">D (tan δ dissipation)</option>
+                <option value="Cp">Cp (parallel capacitance)</option>
+                <option value="Rs">Rs (series resistance)</option>
+                <option value="Q">Q (quality factor)</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label for="sim-param-slider">
+                <span id="sim-param-name">Relaxation Peak f₀</span>
+                <span id="sim-param-val" class="val-readout">15.8 kHz</span>
+              </label>
+              <input id="sim-param-slider" type="range" min="2.7" max="5.5" step="0.05" value="4.2">
+            </div>
+          </div>
+
+          <div class="sim-plots-grid">
+            <div class="plot-card">
+              <div class="plot-card-head">
+                <span>Frequency Sweep (42 Hz – 5 MHz, Log f)</span>
+                <span class="plot-legend">
+                  <span class="legend-item"><span class="legend-swatch swatch-cobalt"></span><span id="sim-legend-y1">ε′</span></span>
+                  <span class="legend-item"><span class="legend-swatch swatch-copper"></span><span id="sim-legend-y2">ε″</span></span>
+                </span>
+              </div>
+              <canvas id="sim-bode-canvas" class="sim-canvas" aria-label="Interactive Bode plot from 42 Hz to 5 MHz. Hover or drag to inspect frequency points."></canvas>
+            </div>
+
+            <div class="plot-card">
+              <div class="plot-card-head">
+                <span>Nyquist Impedance Locus (Rs = Z′ vs −X = −Z″)</span>
+                <span class="plot-legend">Cursor synced</span>
+              </div>
+              <canvas id="sim-nyquist-canvas" class="sim-canvas" aria-label="Synchronized Nyquist plot of real impedance versus negative imaginary reactance."></canvas>
+            </div>
+          </div>
+
+          <div class="sim-readout-bar">
+            <div class="sim-readout-header">
+              <span>Cursor Point Readout (hover or drag on the frequency plot) — <strong>f = <span id="ro-freq">15.85 kHz</span></strong></span>
+              <span>Geometric ref: <code>C₀ = 10 pF</code> (<code>A = 1.13 mm²</code>, <code>d = 1 µm</code>)</span>
+            </div>
+            <dl class="param-readout-grid">
+              <div class="param-pill"><dt>|Z|</dt><dd id="ro-z">—</dd></div>
+              <div class="param-pill"><dt>θ</dt><dd id="ro-theta">—</dd></div>
+              <div class="param-pill"><dt>Rs (Z′)</dt><dd id="ro-rs">—</dd></div>
+              <div class="param-pill"><dt>X (Z″)</dt><dd id="ro-x">—</dd></div>
+              <div class="param-pill"><dt>Cp</dt><dd id="ro-cp">—</dd></div>
+              <div class="param-pill"><dt>Cs</dt><dd id="ro-cs">—</dd></div>
+              <div class="param-pill"><dt>Ls</dt><dd id="ro-ls">—</dd></div>
+              <div class="param-pill"><dt>Rp</dt><dd id="ro-rp">—</dd></div>
+              <div class="param-pill"><dt>|Y|</dt><dd id="ro-y">—</dd></div>
+              <div class="param-pill"><dt>D (tan δ)</dt><dd id="ro-d">—</dd></div>
+              <div class="param-pill"><dt>Q</dt><dd id="ro-q">—</dd></div>
+              <div class="param-pill"><dt>ε′</dt><dd id="ro-eps1">—</dd></div>
+              <div class="param-pill"><dt>ε″</dt><dd id="ro-eps2">—</dd></div>
+              <div class="param-pill"><dt>Span</dt><dd>81 pts</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Capabilities & Why LCR Sweep -->
+    <section id="capabilities" class="section" aria-labelledby="cap-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">INSTRUMENT CONTROL &amp; DATA INTEGRITY</span>
+          <h2 id="cap-heading">Built for Laboratory Repeatability, Not Fragile Lab Scripts</h2>
+          <p class="section-desc">
+            The Hioki 3532-50 has no internal sweep buffer — its panel memory saves setups only. LCR Sweep turns any Windows 10/11 PC into a dedicated impedance spectroscopy workstation with deterministic calibration and crash-proof storage.
+          </p>
+        </div>
+
+        <div class="feature-grid-3" style="margin-bottom: 36px;">
+          <article class="panel">
+            <span class="panel-tag">01 · ACQUISITION</span>
+            <h3>Fast Minimal-Traffic GPIB Sweeps</h3>
+            <p>
+              Reads primary <code>|Z|</code> and <code>θ</code> via <code>:MEASure:ITEM 5,0</code> in 1–2 ms per bus transaction and computes all 12 secondary series/parallel parameters using the meter's exact equations.
+            </p>
+            <ul class="clean-list">
+              <li><strong>Flexible schedules:</strong> Log, linear, or custom SI lists (<code>42, 100, 1k, 2.5M</code>).</li>
+              <li><strong>Signal control:</strong> Open-circuit <code>V</code>, constant-voltage <code>CV</code>, or constant-current <code>CC</code>; meter averaging <code>1–64</code>.</li>
+              <li><strong>Point statistics:</strong> Repeat N readings per frequency to record <code>Z_std</code> and <code>theta_std</code> while filtering overflowed points cleanly.</li>
+            </ul>
+          </article>
+
+          <article class="panel">
+            <span class="panel-tag">02 · CALIBRATION</span>
+            <h3>Guided Open / Short Compensation</h3>
+            <p>
+              Eliminates test-lead inductance, contact resistance (<code>Zs</code>), and clip stray capacitance (<code>Yo</code>) across every sweep point with a single guided two-step dialog.
+            </p>
+            <ul class="clean-list">
+              <li><strong>Mismatch protection:</strong> Warns automatically if you change frequency points or signal voltage after calibrating.</li>
+              <li><strong>Non-destructive audit trail:</strong> Preserves raw uncompensated readings (<code>Z_raw_ohm</code>, <code>theta_raw_deg</code>) alongside corrected columns in every CSV.</li>
+              <li><strong>Persistent profiles:</strong> Reloads your active fixture calibration automatically on startup.</li>
+            </ul>
+          </article>
+
+          <article class="panel">
+            <span class="panel-tag">03 · STORAGE &amp; MANUAL</span>
+            <h3>Crash-Safe CSV, Excel &amp; F1 Manual</h3>
+            <p>
+              Each data point is flushed to disk immediately upon measurement — power loss or cable disconnection never loses an in-progress slow dielectric sweep.
+            </p>
+            <ul class="clean-list">
+              <li><strong>Self-documenting headers:</strong> Sample, operator, temperature, test counter, compensation file, and level settings stored as <code>#</code> comments.</li>
+              <li><strong>Multi-run overlays:</strong> Compare fresh sweeps against archived CSVs and export multi-sheet <code>.xlsx</code> workbooks.</li>
+              <li><strong>19-chapter offline manual:</strong> Built-in interactive guide (press <code>F1</code>) covering 4-terminal Kelvin wiring, guard terminals, and component recipes.</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- GEO Comparison Matrix: LCR Sweep vs Alternatives -->
+        <div class="table-wrap">
+          <table class="tech-table">
+            <caption>Comparison: LCR Sweep vs. Manual Front-Panel Operation vs. Custom PyVISA / LabVIEW Scripts</caption>
+            <thead>
+              <tr>
+                <th scope="col">Capability</th>
+                <th scope="col">LCR Sweep (Windows .exe)</th>
+                <th scope="col">Hioki 3532-50 Front Panel Alone</th>
+                <th scope="col">Ad-Hoc Custom LabVIEW / PyVISA Script</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Automated multi-point frequency sweep (42 Hz – 5 MHz)</strong></td>
+                <td><span class="status-yes">Built-in</span> Log, linear, or custom SI list</td>
+                <td>Manual single-frequency readout only</td>
+                <td><span class="status-partial">Manual coding</span> Must handle settling &amp; ranging</td>
+              </tr>
+              <tr>
+                <td><strong>Runtime &amp; licence dependencies</strong></td>
+                <td><span class="status-yes">Zero</span> Standalone <code>LCRSweep.exe</code> (free)</td>
+                <td>None</td>
+                <td>Paid LabVIEW runtime or Python + NI-VISA stack</td>
+              </tr>
+              <tr>
+                <td><strong>Direct GPIB DLL transport without VISA</strong></td>
+                <td><span class="status-yes">Yes</span> Direct <code>gpib488.dll</code> &amp; <code>ni4882.dll</code> + VISA</td>
+                <td>N/A</td>
+                <td>Rarely; typically requires full NI-VISA install</td>
+              </tr>
+              <tr>
+                <td><strong>Point-by-point Open/Short fixture compensation + raw backup</strong></td>
+                <td><span class="status-yes">Guided UI</span> Saves corrected &amp; raw columns</td>
+                <td>Front-panel compensation (no raw data log)</td>
+                <td>Must implement complex phasor algebra &amp; mismatch checks</td>
+              </tr>
+              <tr>
+                <td><strong>Dielectric spectroscopy (ε′, ε″, Havriliak–Negami, Arrhenius)</strong></td>
+                <td><span class="status-yes">Built-in</span> Plus 8 thin-film quality diagnostics</td>
+                <td>Not available</td>
+                <td>Requires separate Origin / MATLAB / Python post-processing</td>
+              </tr>
+              <tr>
+                <td><strong>Crossref-verified literature report (.docx / HTML / BibTeX)</strong></td>
+                <td><span class="status-yes">Built-in</span> Verbatim abstract quote verification</td>
+                <td>Not available</td>
+                <td>Not available</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hardware Setup, USB-GPIB Adapter Selector & Timing Benchmarks -->
+    <section id="hardware" class="section section-alt" aria-labelledby="hw-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">IEEE-488.2 HARDWARE &amp; DRIVER COMPATIBILITY</span>
+          <h2 id="hw-heading">Works Directly with Keithley, NI &amp; Keysight USB-GPIB Adapters</h2>
+          <p class="section-desc">
+            Select your laboratory's GPIB interface below to view the exact Windows driver, LCR Sweep connection mode, and Hioki 3532-50 rear-panel <code>9518-01</code> setup. Built-in diagnostics (<strong>Tools → Check drivers / connection…</strong>) verify DLLs and board presence automatically.
+          </p>
+        </div>
+
+        <div class="adapter-selector">
+          <div class="adapter-list" role="tablist" aria-label="Supported GPIB Adapters">
+            <button id="adapter-btn-keithley" class="adapter-btn" role="tab" type="button" aria-selected="true" aria-controls="adapter-panel-keithley">
+              <strong>Keithley KUSB-488 / 488A / 488B</strong>
+              <span>Direct GPIB DLL or VISA · No NI-VISA needed</span>
+            </button>
+            <button id="adapter-btn-ni" class="adapter-btn" role="tab" type="button" aria-selected="false" aria-controls="adapter-panel-ni">
+              <strong>National Instruments GPIB-USB-HS</strong>
+              <span>Also PCI-GPIB &amp; PCIe-GPIB · NI-488.2</span>
+            </button>
+            <button id="adapter-btn-keysight" class="adapter-btn" role="tab" type="button" aria-selected="false" aria-controls="adapter-panel-keysight">
+              <strong>Keysight / Agilent 82357B</strong>
+              <span>Keysight IO Libraries Suite · VISA</span>
+            </button>
+            <button id="adapter-btn-sim" class="adapter-btn" role="tab" type="button" aria-selected="false" aria-controls="adapter-panel-sim">
+              <strong>No Meter / External Analyzer CSV</strong>
+              <span>Built-in Simulator &amp; Universal CSV Mapper</span>
+            </button>
+          </div>
+
+          <div id="adapter-panel-keithley" class="adapter-detail" role="tabpanel" aria-labelledby="adapter-btn-keithley">
+            <h3>Keithley KUSB-488 / KUSB-488A / KUSB-488B Setup</h3>
+            <p>
+              Primary reference adapter tested with LCR Sweep. Talks directly to Keithley's 488.2 driver DLL without requiring a separate VISA runtime installation.
+            </p>
+            <dl class="kv-grid">
+              <div class="kv-box"><dt>Required Driver</dt><dd>Keithley KUSB-488A Driver (tek.com)</dd></div>
+              <div class="kv-box"><dt>App Interface Mode</dt><dd>GPIB DLL (recommended) or VISA</dd></div>
+              <div class="kv-box"><dt>Underlying Library</dt><dd>gpib488.dll (IEEE-488.2)</dd></div>
+              <div class="kv-box"><dt>Meter Option Card</dt><dd>Hioki 9518-01 GP-IB Board</dd></div>
+            </dl>
+            <ol class="clean-list">
+              <li>Install the <strong>KUSB-488A driver</strong> from Tektronix Support once and plug the USB-GPIB cable into the 9518-01 port on the Hioki 3532-50.</li>
+              <li>Set a GPIB address (e.g. <code>1</code>) on the Hioki 3532-50 front-panel interface screen; confirm the adapter appears as <code>GPIB0</code>.</li>
+              <li>In LCR Sweep, select <strong>GPIB DLL</strong>, click <strong>Scan</strong>, then click <strong>Connect</strong>. Verify <code>*IDN?</code> displays <code>HIOKI,3532,50,…</code>.</li>
+            </ol>
+          </div>
+
+          <div id="adapter-panel-ni" class="adapter-detail" role="tabpanel" aria-labelledby="adapter-btn-ni" hidden>
+            <h3>National Instruments GPIB-USB-HS &amp; PCI/PCIe-GPIB Setup</h3>
+            <p>
+              Full native compatibility with industry-standard NI USB and PCIe controllers through either direct NI-488.2 DLL calls or NI-VISA.
+            </p>
+            <dl class="kv-grid">
+              <div class="kv-box"><dt>Required Driver</dt><dd>NI-488.2 for Windows</dd></div>
+              <div class="kv-box"><dt>App Interface Mode</dt><dd>GPIB DLL or VISA</dd></div>
+              <div class="kv-box"><dt>Underlying Library</dt><dd>ni4882.dll / gpib-32.dll</dd></div>
+              <div class="kv-box"><dt>VISA Resource String</dt><dd>GPIB0::1::INSTR</dd></div>
+            </dl>
+            <ol class="clean-list">
+              <li>Install <strong>NI-488.2</strong> from ni.com and verify the adapter enumerates as <code>GPIB0</code> in NI MAX.</li>
+              <li>Choose <strong>GPIB DLL</strong> in LCR Sweep (works even if NI-VISA was deselected during install) or <strong>VISA</strong> if NI-VISA is present.</li>
+              <li>Click <strong>Scan → Connect</strong>, then run <strong>Tools → Verify command profile on meter</strong> once to validate every SCPI command against <code>*ESR?</code>.</li>
+            </ol>
+          </div>
+
+          <div id="adapter-panel-keysight" class="adapter-detail" role="tabpanel" aria-labelledby="adapter-btn-keysight" hidden>
+            <h3>Keysight / Agilent 82357B USB-GPIB Interface Setup</h3>
+            <p>
+              Connects cleanly through the standard VISA layer installed by Keysight IO Libraries Suite.
+            </p>
+            <dl class="kv-grid">
+              <div class="kv-box"><dt>Required Driver</dt><dd>Keysight IO Libraries Suite</dd></div>
+              <div class="kv-box"><dt>App Interface Mode</dt><dd>VISA</dd></div>
+              <div class="kv-box"><dt>VISA Resource String</dt><dd>GPIB0::&lt;address&gt;::INSTR</dd></div>
+              <div class="kv-box"><dt>Prologix Note</dt><dd>Prologix VCP not yet supported</dd></div>
+            </dl>
+            <ol class="clean-list">
+              <li>Install <strong>Keysight IO Libraries Suite</strong> and confirm the 82357B adapter is assigned to <code>GPIB0</code> in Keysight Connection Expert.</li>
+              <li>In LCR Sweep, select <strong>VISA</strong> as the interface, click <strong>Scan</strong> to discover <code>GPIB0::1::INSTR</code>, and click <strong>Connect</strong>.</li>
+            </ol>
+          </div>
+
+          <div id="adapter-panel-sim" class="adapter-detail" role="tabpanel" aria-labelledby="adapter-btn-sim" hidden>
+            <h3>Offline Simulator &amp; Universal External Analyzer Import</h3>
+            <p>
+              Evaluate every sweep, calibration workflow, and dielectric fitting routine on any laptop — or analyze datasets acquired on Keysight, Wayne Kerr, Novocontrol, Zurich Instruments, or Solartron analyzers.
+            </p>
+            <dl class="kv-grid">
+              <div class="kv-box"><dt>Required Driver</dt><dd>None (Zero drivers)</dd></div>
+              <div class="kv-box"><dt>App Interface Mode</dt><dd>Simulator (no hardware)</dd></div>
+              <div class="kv-box"><dt>Accepted CSV Pairs</dt><dd>Cp&amp;D, Cs&amp;D, Cp&amp;Rp, |Z|&amp;θ, Z′&amp;Z″, ε′&amp;ε″</dd></div>
+              <div class="kv-box"><dt>Simulated DUTs</dt><dd>Capacitor, Inductor, Debye Dielectric</dd></div>
+            </dl>
+            <ol class="clean-list">
+              <li>To test live sweeps without hardware, choose <strong>Simulator (no hardware)</strong> and click <strong>Connect</strong>.</li>
+              <li>To analyze third-party data, open the <strong>Research &amp; Analysis</strong> tab and click <strong>Import other file…</strong> to map frequency and impedance/capacitance columns visually.</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Measurement Speed & Gate Time Benchmark Table -->
+        <div class="table-wrap">
+          <table class="tech-table">
+            <caption>Hioki 3532-50 Measurement Speed Benchmarks &amp; Recommended Applications</caption>
+            <thead>
+              <tr>
+                <th scope="col">Speed Mode (SCPI)</th>
+                <th scope="col">Datasheet Gate Time</th>
+                <th scope="col">Real Auto-Ranged Sweep Time (51 pts)</th>
+                <th scope="col">Recommended Measurement Application</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>:SPEEd FAST</code></td>
+                <td>5 ms / reading</td>
+                <td>~8 – 15 s (settling &amp; range limited)</td>
+                <td>Rapid pass/fail screening, resonance search, temperature-drift tracking</td>
+              </tr>
+              <tr>
+                <td><code>:SPEEd NORMal</code></td>
+                <td>21 ms / reading</td>
+                <td>~15 – 30 s (0.25 – 0.6 s / point)</td>
+                <td>General passive component characterisation (capacitors, inductors, resistors)</td>
+              </tr>
+              <tr>
+                <td><code>:SPEEd SLOW</code></td>
+                <td>72 ms / reading</td>
+                <td>~25 – 45 s</td>
+                <td>High-impedance films, low-capacitance sensors (&lt;100 pF), Nyquist semicircles</td>
+              </tr>
+              <tr>
+                <td><code>:SPEEd SLOW2</code></td>
+                <td>140 ms / reading</td>
+                <td>~45 – 90 s (with avg 4–16 &amp; 150 ms delay)</td>
+                <td>Precision dielectric spectroscopy, low loss tangent (<code>D = tan δ &lt; 0.005</code>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exact Mathematical Equations, Command Profile & CSV Schema -->
+    <section id="equations" class="section" aria-labelledby="eq-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">MATHEMATICAL SPECIFICATION &amp; OPEN FILE FORMATS</span>
+          <h2 id="eq-heading">Exact Impedance Equations, SCPI Profile &amp; CSV Schema</h2>
+          <p class="section-desc">
+            Every parameter written by LCR Sweep follows standard front-panel Hiokiphasor conventions from primary <code>|Z|</code> (Ω), phase <code>θ</code> (rad), and angular frequency <code>ω = 2πf</code>. Nothing is locked inside binary project files.
+          </p>
+        </div>
+
+        <div class="feature-grid-2" style="margin-bottom: 28px;">
+          <div class="panel">
+            <span class="panel-tag">PHASOR DERIVATION (lcr_app/core/params.py)</span>
+            <h3>14 Derived Series &amp; Parallel Parameters</h3>
+            <div class="formula-box">
+Z  = |Z|·cos(θ) + j·|Z|·sin(θ) = Rs + j·X<br>
+Y  = 1 / Z = G + j·B,  |Y| = 1 / |Z|<br>
+G  = |Y|·cos(θ),        B  = −|Y|·sin(θ)<br>
+Ls = X / ω,             Cs = −1 / (ω·X)<br>
+Lp = −1 / (ω·B),        Cp = B / ω,       Rp = 1 / G<br>
+D  = tan δ = |Rs / X|,  Q  = |X / Rs| = 1 / D
+            </div>
+            <p>
+              <strong>Point-by-Point Software Open/Short Fixture Compensation</strong> (<code>lcr_app/core/compensation.py</code>):
+            </p>
+            <div class="formula-box">
+Zs(f) = Z_short(f)<br>
+Yo(f) = 1 / (Z_open(f) − Z_short(f))<br>
+Z_dut(f) = (Z_meas(f) − Zs(f)) / [1 − (Z_meas(f) − Zs(f))·Yo(f)]
+            </div>
+          </div>
+
+          <div class="panel">
+            <span class="panel-tag">OPEN DATA &amp; EDITABLE SCPI JSON</span>
+            <h3>Direct Python / MATLAB CSV &amp; Editable Commands</h3>
+            <p>
+              All GPIB command strings live in plain JSON (<code>commands_3532_50.json</code>) and can be tested against the meter's Event Status Register (<code>*ESR?</code>) via <strong>Tools → Verify command profile</strong> without editing source code.
+            </p>
+
+            <div class="code-block-wrap">
+              <div class="code-block-head">
+                <span>Load crash-safe CSV directly in Python (pandas)</span>
+                <button id="btn-copy-pandas" class="copy-code-btn" type="button" data-copy-target="#code-pandas">Copy Python</button>
+              </div>
+              <pre id="code-pandas"><code>import pandas as pd
+
+# '#' lines store metadata (sample, level_mode, speed, compensation)
+df = pd.read_csv("20261123_181057_C100nF_JDoe_T3.csv", comment="#")
+print(df[["freq_Hz", "Z_ohm", "theta_deg", "Cp_F", "D", "Z_raw_ohm"]].head())</code></pre>
+            </div>
+
+            <div class="code-block-wrap">
+              <div class="code-block-head">
+                <span>Hioki 3532-50 Core GPIB Command Sequence</span>
+                <button id="btn-copy-scpi" class="copy-code-btn" type="button" data-copy-target="#code-scpi">Copy SCPI</button>
+              </div>
+              <pre id="code-scpi"><code>*IDN?
+:HEADer OFF
+:MEASure:ITEM 5,0          # Select |Z| (bit 0) and theta (bit 2)
+:LEVel V; :LEVel:VOLTage 1 # Also CV (:CVOLTage) or CC (:CCURrent)
+:SPEEd NORMal; :AVERaging 4; :RANGe:AUTO ON
+:FREQuency 1.00000E+03; :TRIGger EXTernal; *TRG; :MEASure?</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dielectric Spectroscopy & Zero-Hallucination AI Research Pipeline -->
+    <section id="research" class="section section-alt" aria-labelledby="res-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">DIELECTRIC SPECTROSCOPY &amp; VERIFIED LITERATURE BENCHMARKING</span>
+          <h2 id="res-heading">Deterministic Physics First. Zero-Hallucination Literature Verification Second.</h2>
+          <p class="section-desc">
+            Every numerical calculation, curve fit, and thin-film diagnostic is computed locally by deterministic Python code. Optional free Google Gemini integration searches OpenAlex and Semantic Scholar under strict programmatic quote and Crossref DOI verification.
+          </p>
+        </div>
+
+        <div class="pipeline-steps" role="list" aria-label="5-stage research and verification pipeline">
+          <div class="pipe-step" role="listitem">
+            <span class="pipe-num">STAGE 1 · LOCAL</span>
+            <h4>Geometry &amp; PubChem</h4>
+            <p>Interactive SVG highlights overlap area <code>A</code> and thickness <code>d</code> for MIM thin films, pellets, IDEs, or liquid cells. One-click PubChem fills CAS, formula, and SMILES.</p>
+          </div>
+          <div class="pipe-step" role="listitem">
+            <span class="pipe-num">STAGE 2 · LOCAL</span>
+            <h4>Permittivity &amp; Fits</h4>
+            <p>Computes <code>ε′</code>, <code>ε″</code>, <code>tan δ</code>, <code>σ′(ω)</code>, and <code>M*</code>. Fits Havriliak–Negami / Cole–Cole relaxation + DC conductivity, Jonscher power law, and multi-T Arrhenius <code>Eₐ</code>.</p>
+          </div>
+          <div class="pipe-step" role="listitem">
+            <span class="pipe-num">STAGE 3 · LOCAL</span>
+            <h4>8 Thin-Film Checks</h4>
+            <p>Flags electrode polarization, ITO series-resistance RC corner peaks, stray-to-sample capacitance ratio, leakage, inductive resonance, and meter range limits.</p>
+          </div>
+          <div class="pipe-step" role="listitem">
+            <span class="pipe-num">STAGE 4 · VERIFIED</span>
+            <h4>Exact Quote Filter</h4>
+            <p>After explicit payload approval, searches OpenAlex &amp; Semantic Scholar. Extracted values are kept <strong>only</strong> if Python finds the quoted sentence verbatim in the abstract.</p>
+          </div>
+          <div class="pipe-step" role="listitem">
+            <span class="pipe-num">STAGE 5 · VERIFIED</span>
+            <h4>Crossref DOI Gate</h4>
+            <p>Every cited DOI is checked against Crossref; unknown citations are removed automatically. Exports <code>.docx</code>, standalone <code>.html</code>, <code>.md</code>, and <code>.bib</code>.</p>
+          </div>
+        </div>
+
+        <div class="feature-grid-2">
+          <div class="panel">
+            <span class="panel-tag">DIELECTRIC MODELS (lcr_app/research/dielectric.py)</span>
+            <h3>Relaxation, Conductivity &amp; Modulus Equations</h3>
+            <div class="formula-box">
+C₀ = ε₀·A / d,   ε′(ω) = Cp / C₀,   ε″(ω) = G / (ω·C₀)<br>
+σ′(ω) = ω·ε₀·ε″(ω),   M*(ω) = 1 / ε*(ω) = M′ + j·M″<br><br>
+Havriliak–Negami + DC:<br>
+ε*(ω) = ε_∞ + Δε / [1 + (jωτ)^a]^b − j·σ_dc / (ε₀·ω)<br><br>
+Jonscher Power Law:  σ′(ω) = σ_dc + A·ω^n
+            </div>
+          </div>
+
+          <div class="panel">
+            <span class="panel-tag">PRIVACY &amp; REPRODUCIBILITY</span>
+            <h3>Transparent Payload Approval &amp; 180-Day Knowledge Cache</h3>
+            <ul class="clean-list">
+              <li><strong>Explicit send gate:</strong> Inspect the exact sample summary before any request goes to Google Gemini; raw measurement CSV files are never uploaded.</li>
+              <li><strong>Secure key storage:</strong> Your free Gemini key from <code>aistudio.google.com/apikey</code> is stored in <strong>Windows Credential Manager</strong>, never in plaintext config files.</li>
+              <li><strong>Offline deterministic mode:</strong> Click <strong>Report without AI</strong> at any time to generate the full Word/HTML report containing all tables, fits, 5 figures, and quality diagnostics locally.</li>
+              <li><strong>Local caching:</strong> PubChem molecules, Crossref DOI checks, and literature searches cache locally in <code>knowledge/</code> so repeat runs on the same material never repeat network work.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GEO Structured Specification Sheet & Technical FAQ -->
+    <section id="specifications" class="section" aria-labelledby="spec-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">AT-A-GLANCE REFERENCE &amp; FAQ</span>
+          <h2 id="spec-heading">Canonical Software Specifications &amp; Frequently Asked Questions</h2>
+          <p class="section-desc">
+            Authoritative technical summary structured for test engineers, academic researchers, and automated technical indexers.
+          </p>
+        </div>
+
+        <dl class="fact-sheet-dl">
+          <dt>Software &amp; Version</dt>
+          <dd><strong>LCR Sweep</strong> — Release <code>v1.2.1</code> (Windows x64 standalone zip, 64.8 MB); repository source tree <code>v1.3.0</code>.</dd>
+
+          <dt>Supported Instrument</dt>
+          <dd><strong>Hioki 3532-50 LCR HiTESTER</strong> (42 Hz to 5 MHz) equipped with the <strong>Hioki 9518-01 GP-IB interface board</strong>, plus built-in software simulator and universal third-party CSV importer.</dd>
+
+          <dt>Compatible GPIB Adapters</dt>
+          <dd>Keithley <strong>KUSB-488 / KUSB-488A / KUSB-488B</strong> (GPIB DLL or VISA); National Instruments <strong>GPIB-USB-HS, PCI-GPIB, PCIe-GPIB</strong> (NI-488.2 DLL or VISA); Keysight / Agilent <strong>82357B</strong> (Keysight IO Libraries Suite VISA).</dd>
+
+          <dt>Operating Systems</dt>
+          <dd>Windows 10 and Windows 11 (standalone <code>LCRSweep.exe</code>, no Python required); cross-platform source execution on Windows, Linux, and macOS with Python 3.10+ (<code>pip install -r requirements.txt &amp;&amp; python -m lcr_app</code>).</dd>
+
+          <dt>Export Formats</dt>
+          <dd>Crash-safe point-by-point <code>.csv</code>, multi-run <code>.xlsx</code> Excel workbooks, <code>.png</code> plots, Microsoft Word <code>report.docx</code>, standalone embedded-image <code>report_standalone.html</code>, Markdown <code>report.md</code>, and BibTeX <code>references.bib</code>.</dd>
+
+          <dt>Licence Terms</dt>
+          <dd>Free of charge to download, install, and use for personal, academic research, university teaching, and commercial laboratory measurements (Copyright © 2026 arshadthottappali; bundles LGPL-3.0 Qt/PySide6 with zero GPL-only Qt modules).</dd>
+        </dl>
+
+        <!-- FAQ Accordion matching FAQPage JSON-LD 1:1 -->
+        <div id="faq" class="faq-list" aria-label="Frequently Asked Technical Questions">
+          <details class="faq-item" open>
+            <summary>Do I need LabVIEW, NI-VISA, or Python installed to use LCR Sweep on Windows?</summary>
+            <div class="faq-answer">
+              <p>No. The Windows release (<code>LCRSweep-1.2.1-windows.zip</code>) is a self-contained standalone executable requiring neither Python nor LabVIEW. When using Keithley KUSB-488/488A/488B or National Instruments GPIB-USB-HS adapters, LCR Sweep talks directly to the vendor GPIB DLL (<code>gpib488.dll</code> or <code>ni4882.dll</code>) so NI-VISA is not required either. VISA is also supported for Keysight 82357B and VISA-standardized laboratories.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Which USB-GPIB adapters work with the Hioki 3532-50 and LCR Sweep?</summary>
+            <div class="faq-answer">
+              <p>LCR Sweep supports <strong>Keithley KUSB-488, KUSB-488A, and KUSB-488B</strong> (via GPIB DLL or VISA), <strong>National Instruments GPIB-USB-HS and PCI/PCIe-GPIB</strong> (via NI-488.2 DLL or NI-VISA), and <strong>Keysight / Agilent 82357B</strong> (via Keysight IO Libraries Suite VISA). Your Hioki 3532-50 must have the <strong>9518-01 GP-IB interface board</strong> installed in its rear option slot.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Why can't the Hioki 3532-50 store a frequency sweep in its own internal memory?</summary>
+            <div class="faq-answer">
+              <p>The Hioki 3532-50's internal panel memory saves front-panel test setups only and has no memory buffer for multi-frequency sweep points. Measuring live from a PC over GPIB is therefore both the fastest and the only way to record a sweep; LCR Sweep runs acquisition in a non-blocking background thread and flushes every point immediately to disk.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How does open and short fixture calibration work in LCR Sweep?</summary>
+            <div class="faq-answer">
+              <p>Click <strong>Calibrate fixture (open + short)…</strong> without a sample mounted. LCR Sweep measures the empty open fixture (<code>Z_open</code>) and shorted fixture (<code>Z_short</code>) across your exact frequency points and test level, computes series residual impedance <code>Zs = Z_short</code> and parallel stray admittance <code>Yo = 1 / (Z_open − Z_short)</code>, and corrects every reading via <code>Z_dut = (Z_meas − Zs) / (1 − (Z_meas − Zs)·Yo)</code>. Both corrected parameters and raw meter readings (<code>Z_raw_ohm</code>, <code>theta_raw_deg</code>) are saved in the CSV. Use either software compensation or front-panel compensation, not both together.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I use LCR Sweep for dielectric permittivity and Cole–Cole fitting without a Hioki meter?</summary>
+            <div class="faq-answer">
+              <p>Yes. Select <strong>Simulator (no hardware)</strong> in the Connection box to run simulated sweeps, or switch to the <strong>Research &amp; Analysis</strong> tab and click <strong>Import other file…</strong> to map CSV columns (<code>Cp &amp; D</code>, <code>Cs &amp; D</code>, <code>Cp &amp; Rp</code>, <code>|Z| &amp; θ</code>, <code>Z′ &amp; Z″</code>, or <code>ε′ &amp; ε″</code>) exported from any impedance or dielectric analyzer.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How does the AI literature comparison avoid hallucinated values and fake references?</summary>
+            <div class="faq-answer">
+              <p>Three deterministic safeguards enforce scientific integrity: (1) all permittivity curves, tables, figures, and Havriliak–Negami / Cole–Cole fits are calculated by deterministic Python code, never by an LLM; (2) papers come from real databases (OpenAlex and Semantic Scholar), and any numerical value extracted by Gemini is kept <strong>only</strong> if Gemini quotes the exact sentence from the abstract and deterministic Python code finds that substring verbatim in the abstract; (3) every cited DOI is verified with Crossref, and unverified citations are removed automatically.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How fast is a 51-point frequency sweep on a real Hioki 3532-50?</summary>
+            <div class="faq-answer">
+              <p>Datasheet reading times are 5 ms (<code>FAST</code>), 21 ms (<code>NORMAL</code>), 72 ms (<code>SLOW</code>), and 140 ms (<code>SLOW2</code>), plus 1–2 ms per GPIB query. Accounting for frequency-change settling and meter auto-ranging on a physical 3532-50, <code>NORMAL</code> mode averages 0.25–0.6 s per point, completing a 51-point logarithmic sweep in roughly 15–30 seconds.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Is LCR Sweep free for academic and commercial laboratory use?</summary>
+            <div class="faq-answer">
+              <p>Yes. Under the <a href="https://github.com/arshadthottappali/LCR-meter-/blob/claude/fervent-ritchie-soc8sr/LICENSE">LCR Sweep Licence</a>, you may download, install, and use the released program free of charge for your own measurements in academic research, teaching laboratories, and commercial engineering work.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Academic Citation & Open LLM / Machine Indexing Directory -->
+    <section id="cite" class="section section-alt" aria-labelledby="cite-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">CITATION &amp; MACHINE-READABLE INDEXES</span>
+          <h2 id="cite-heading">Cite LCR Sweep &amp; Access Structured LLM Documentation</h2>
+          <p class="section-desc">
+            If LCR Sweep contributes to a publication, thesis, or laboratory report, cite the software record below. AI assistants, RAG pipelines, and search crawlers can ingest our dedicated Markdown and JSON endpoints directly.
+          </p>
+        </div>
+
+        <div class="code-block-wrap">
+          <div class="code-block-head">
+            <span>BibTeX Software Citation (also available via CITATION.cff on GitHub)</span>
+            <button id="btn-copy-bibtex" class="copy-code-btn" type="button" data-copy-target="#code-bibtex">Copy BibTeX</button>
+          </div>
+          <pre id="code-bibtex"><code>@software{thottappali2026lcrsweep,
+  author       = {Arshad},
+  title        = {{LCR Sweep: Frequency-Dependent Impedance Measurements and Dielectric Spectroscopy with the Hioki 3532-50}},
+  version      = {1.2.1},
+  year         = {2026},
+  url          = {https://arshadthottappali.github.io/LCR-meter-/},
+  note         = {GitHub repository: https://github.com/arshadthottappali/LCR-meter-}
+}</code></pre>
+        </div>
+
+        <div class="endpoint-cards">
+          <a class="endpoint-card" href="./llms.txt">
+            <div>
+              <div class="endpoint-path">/llms.txt</div>
+              <div class="endpoint-desc">Concise Markdown index following the llmstxt.org specification for rapid AI agent grounding.</div>
+            </div>
+          </a>
+          <a class="endpoint-card" href="./llms-full.txt">
+            <div>
+              <div class="endpoint-path">/llms-full.txt</div>
+              <div class="endpoint-desc">Complete single-file Markdown technical reference: all 14 equations, SCPI commands, CSV schema, and dielectric models.</div>
+            </div>
+          </a>
+          <a class="endpoint-card" href="./software-metadata.json">
+            <div>
+              <div class="endpoint-path">/software-metadata.json</div>
+              <div class="endpoint-desc">Structured JSON specification of versions, SHA-256 checksums, hardware compatibility, and capabilities.</div>
+            </div>
+          </a>
+          <a class="endpoint-card" href="./manual.html">
+            <div>
+              <div class="endpoint-path">/manual.html</div>
+              <div class="endpoint-desc">Full 19-chapter interactive engineering manual with 4-terminal wiring diagrams and calculators.</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>LCR Sweep</h4>
+          <p style="margin: 0 0 12px; max-width: 420px;">
+            Precision GPIB frequency-sweep control (42 Hz – 5 MHz), open/short fixture compensation, and deterministic + citation-verified dielectric spectroscopy for the Hioki 3532-50 LCR HiTESTER.
+          </p>
+          <p style="margin: 0; font-family: var(--font-mono); font-size: 12px;">
+            Copyright © 2026 <a href="https://github.com/arshadthottappali">arshadthottappali</a>. Free for laboratory measurement use.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Software</h4>
+          <ul>
+            <li><a href="https://github.com/arshadthottappali/LCR-meter-/releases/latest">Download Windows Release (v1.2.1)</a></li>
+            <li><a href="./manual.html">Interactive User Manual (19 Ch.)</a></li>
+            <li><a href="https://github.com/arshadthottappali/LCR-meter-">GitHub Repository</a></li>
+            <li><a href="https://github.com/arshadthottappali/LCR-meter-/blob/claude/fervent-ritchie-soc8sr/LICENSE">Licence Terms</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Technical Sections</h4>
+          <ul>
+            <li><a href="#simulator">42 Hz – 5 MHz Live Simulator</a></li>
+            <li><a href="#hardware">USB-GPIB Adapter Matrix</a></li>
+            <li><a href="#equations">Impedance Equations &amp; SCPI</a></li>
+            <li><a href="#research">Dielectric &amp; Crossref Pipeline</a></li>
+            <li><a href="#faq">Engineering FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>SEO, GEO &amp; LLM Feeds</h4>
+          <ul>
+            <li><a href="./llms.txt">LLM Summary (<code>llms.txt</code>)</a></li>
+            <li><a href="./llms-full.txt">Full LLM Docs (<code>llms-full.txt</code>)</a></li>
+            <li><a href="./software-metadata.json">Metadata (<code>.json</code>)</a></li>
+            <li><a href="./sitemap.xml">XML Sitemap</a></li>
+            <li><a href="./robots.txt">Crawler Policy (<code>robots.txt</code>)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-legal">
+        Hioki and LCR HiTESTER are trademarks of HIOKI E.E. CORPORATION; Keithley is a trademark of Tektronix, Inc.; NI-488.2 and NI-VISA are trademarks of National Instruments Corporation; Keysight is a trademark of Keysight Technologies, Inc. Trademarks are used solely to identify compatible instruments and drivers. LCR Sweep is an independent project and is not affiliated with or endorsed by these companies. Bundled third-party open-source components (including Qt / PySide6 under LGPL-3.0) are documented in <code>THIRD_PARTY_NOTICES.md</code>.
+      </div>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

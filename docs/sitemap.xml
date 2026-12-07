@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://arshadthottappali.github.io/LCR-meter-/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://arshadthottappali.github.io/LCR-meter-/screenshot.png</image:loc>
+      <image:title>LCR Sweep Windows Application — Live Bode and Dielectric Sweep Interface</image:title>
+      <image:caption>LCR Sweep controlling a Hioki 3532-50 LCR HiTESTER from 42 Hz to 5 MHz with live logarithmic |Z| and Cp plots.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://arshadthottappali.github.io/LCR-meter-/research_tab.png</image:loc>
+      <image:title>LCR Sweep Research and Analysis Tab — Dielectric Permittivity and Cole-Cole Fitting</image:title>
+      <image:caption>Deterministic dielectric permittivity calculation, Havriliak-Negami / Cole-Cole fitting, and Crossref-verified AI literature comparison.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://arshadthottappali.github.io/LCR-meter-/report_example.png</image:loc>
+      <image:title>LCR Sweep Scientific Dielectric Characterisation Report Output</image:title>
+      <image:caption>Automatically generated scientific report exported as Word (.docx), standalone HTML, Markdown, and BibTeX.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://arshadthottappali.github.io/LCR-meter-/manual.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://arshadthottappali.github.io/LCR-meter-/llms.txt</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://arshadthottappali.github.io/LCR-meter-/llms-full.txt</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://arshadthottappali.github.io/LCR-meter-/software-metadata.json</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+</urlset>

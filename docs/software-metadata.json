@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "LCR Sweep",
+  "alternateName": "Hioki 3532-50 GPIB Frequency Sweep & Dielectric Analysis Software",
+  "version": "1.2.1",
+  "sourceVersion": "1.3.0",
+  "releaseDate": "2026-11-24",
+  "author": {
+    "name": "Arshad",
+    "github": "https://github.com/arshadthottappali"
+  },
+  "urls": {
+    "homepage": "https://arshadthottappali.github.io/LCR-meter-/",
+    "manual": "https://arshadthottappali.github.io/LCR-meter-/manual.html",
+    "repository": "https://github.com/arshadthottappali/LCR-meter-",
+    "latestRelease": "https://github.com/arshadthottappali/LCR-meter-/releases/latest",
+    "downloadZip": "https://github.com/arshadthottappali/LCR-meter-/releases/download/v1.2.1/LCRSweep-1.2.1-windows.zip",
+    "llmsIndex": "https://arshadthottappali.github.io/LCR-meter-/llms.txt",
+    "llmsFullReference": "https://arshadthottappali.github.io/LCR-meter-/llms-full.txt"
+  },
+  "checksums": {
+    "LCRSweep-1.2.1-windows.zip": {
+      "algorithm": "SHA-256",
+      "hex": "4995218c0efb26e353ce4e57c276f15991f84a1e2b08648514cf4b533d58eeb4",
+      "sizeBytes": 64825142
+    }
+  },
+  "operatingSystems": [
+    "Windows 10 (64-bit)",
+    "Windows 11 (64-bit)",
+    "Cross-platform via Python 3.10+ from source"
+  ],
+  "instrumentCompatibility": {
+    "primaryInstrument": "Hioki 3532-50 LCR HiTESTER",
+    "requiredOptionBoard": "Hioki 9518-01 GP-IB Interface",
+    "frequencyRangeHz": {
+      "min": 42,
+      "max": 5000000
+    },
+    "gpibAdapters": [
+      {
+        "model": "Keithley KUSB-488 / KUSB-488A / KUSB-488B",
+        "driver": "Keithley KUSB-488A driver",
+        "transports": ["GPIB DLL (gpib488.dll)", "VISA"]
+      },
+      {
+        "model": "National Instruments GPIB-USB-HS, PCI-GPIB, PCIe-GPIB",
+        "driver": "NI-488.2",
+        "transports": ["GPIB DLL (ni4882.dll)", "VISA"]
+      },
+      {
+        "model": "Keysight / Agilent 82357B",
+        "driver": "Keysight IO Libraries Suite",
+        "transports": ["VISA"]
+      }
+    ],
+    "externalCsvImport": true
+  },
+  "parameters": [
+    "|Z| (ohm)",
+    "theta (deg)",
+    "Rs (ohm)",
+    "X (ohm)",
+    "Ls (H)",
+    "Cs (F)",
+    "Rp (ohm)",
+    "Lp (H)",
+    "Cp (F)",
+    "|Y| (S)",
+    "G (S)",
+    "B (S)",
+    "D (tan delta)",
+    "Q"
+  ],
+  "dielectricCapabilities": [
+    "Complex relative permittivity (epsilon_prime, epsilon_double_prime)",
+    "AC conductivity (sigma_prime)",
+    "Complex electric modulus (M_prime, M_double_prime)",
+    "Havriliak-Negami and Cole-Cole relaxation fitting with DC conductivity",
+    "Jonscher universal dielectric response power-law fitting",
+    "Multi-temperature Arrhenius activation energy extraction",
+    "Thin-film quality diagnostics (electrode polarization, ITO series resistance RC corner, stray capacitance, leakage, inductive resonance)",
+    "Verbatim-quote-verified OpenAlex/Semantic Scholar literature extraction and Crossref DOI validation"
+  ],
+  "license": {
+    "type": "Proprietary — Free for personal, academic, teaching, and commercial measurement use",
+    "bundledThirdParty": ["LGPL-3.0 (PySide6 / Qt)", "MIT", "BSD", "PSF"],
+    "url": "https://github.com/arshadthottappali/LCR-meter-/blob/claude/fervent-ritchie-soc8sr/LICENSE"
+  }
+}

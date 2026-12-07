@@ -1,0 +1,176 @@
+# LCR Sweep — Complete Technical Reference (`llms-full.txt`)
+
+> Comprehensive, authoritative machine-readable technical documentation for **LCR Sweep**, a Windows desktop application for automated GPIB frequency-sweep impedance measurements (42 Hz – 5 MHz) with the **Hioki 3532-50 LCR HiTESTER** and deterministic + citation-verified dielectric spectroscopy analysis.
+
+- **Canonical Website:** https://arshadthottappali.github.io/LCR-meter-/
+- **Interactive Manual:** https://arshadthottappali.github.io/LCR-meter-/manual.html
+- **GitHub Repository:** https://github.com/arshadthottappali/LCR-meter-
+- **Latest Windows Release:** https://github.com/arshadthottappali/LCR-meter-/releases/tag/v1.2.1 (`LCRSweep-1.2.1-windows.zip`, SHA-256: `4995218c0efb26e353ce4e57c276f15991f84a1e2b08648514cf4b533d58eeb4`)
+- **Author:** Arshad (`arshadthottappali`)
+
+---
+
+## 1. Problem Statement & Core Architecture
+
+The **Hioki 3532-50 LCR HiTESTER** measures impedance across **42 Hz to 5 MHz**, but its internal panel memory stores instrument settings only — it cannot record or store multi-point frequency sweeps internally. Researchers and test engineers traditionally rely on fragile custom LabVIEW VIs or ad-hoc PyVISA scripts that lack open/short fixture compensation, crash-safe disk logging, live Nyquist visualization, or dielectric permittivity analysis.
+
+**LCR Sweep** solves this as a standalone Windows 10/11 executable (`LCRSweep.exe`, requiring no Python or LabVIEW runtime):
+
+1. **Minimal-overhead GPIB acquisition:** Queries only primary impedance magnitude `|Z|` (Ω) and phase angle `θ` (degrees) via `:MEASure:ITEM 5,0` and `:MEASure?`, then computes all 12 secondary series/parallel circuit parameters deterministically using the exact same equations as the Hioki 3532-50 firmware.
+2. **Direct DLL or VISA transport:** Communicates directly with `gpib488.dll` / `ni4882.dll` (no VISA stack required for Keithley KUSB-488A or NI GPIB-USB-HS) or through standard VISA (`GPIB0::<address>::INSTR`).
+3. **Crash-safe point-by-point CSV autosave:** Appends every frequency point immediately to disk as soon as it is measured, preserving both fixture-compensated values and raw uncompensated instrument readings (`Z_raw_ohm`, `theta_raw_deg`).
+4. **Hardware-optional Research & Analysis engine:** Computes complex permittivity (`ε*`), AC conductivity (`σ'`), and electric modulus (`M*`) from sample geometry, fits Havriliak–Negami / Cole–Cole and Jonscher power-law models, runs 8 thin-film data-quality checks, and optionally generates literature-benchmarked Word (`.docx`), standalone HTML, Markdown, and BibTeX reports with strict anti-hallucination verification.
+
+---
+
+## 2. Exact Mathematical Formulas Used in Code (`lcr_app/core/params.py`)
+
+Given measured impedance magnitude `|Z|` (in Ω), phase angle `θ` (in degrees, converted to radians `θ_rad = θ · π / 180`), and test frequency `f` (in Hz, angular frequency `ω = 2πf`):
+
+| Key | Symbol | Unit | Equivalent Circuit / Meaning | Exact Formula |
+|---|---|---|---|---|
+| `Z` | `\|Z\|` | Ω | Impedance magnitude | Primary reading from meter |
+| `theta` | `θ` | ° | Impedance phase angle | Primary reading from meter |
+| `Rs` | `Rs` (or `Z'`) | Ω | Series equivalent resistance (ESR / real impedance) | `\|Z\| · cos(θ_rad)` |
+| `X` | `X` (or `Z''`) | Ω | Series reactance (imaginary impedance) | `\|Z\| · sin(θ_rad)` |
+| `Ls` | `Ls` | H | Series equivalent inductance | `X / ω` |
+| `Cs` | `Cs` | F | Series equivalent capacitance | `-1 / (ω · X)` |
+| `Y` | `\|Y\|` | S | Admittance magnitude | `1 / \|Z\|` |
+| `G` | `G` | S | Parallel conductance | `\|Y\| · cos(θ_rad)` |
+| `B` | `B` | S | Parallel susceptance | `-\|Y\| · sin(θ_rad)` |
+| `Rp` | `Rp` | Ω | Parallel equivalent resistance | `1 / G` |
+| `Lp` | `Lp` | H | Parallel equivalent inductance | `-1 / (ω · B)` |
+| `Cp` | `Cp` | F | Parallel equivalent capacitance | `B / ω` |
+| `D` | `D` (`tan δ`) | — | Dissipation factor / loss tangent | `\|Rs / X\|` |
+| `Q` | `Q` | — | Quality factor (`1 / D`) | `\|X / Rs\|` |
+
+### Point-by-Point Software Open/Short Fixture Compensation (`lcr_app/core/compensation.py`)
+
+Test leads and fixtures introduce series residual impedance `Zs` (lead inductance and contact resistance) and parallel stray admittance `Yo` (fringing capacitance across open clips). Measuring the empty fixture (`Z_open`) and shorted fixture (`Z_short`) at the exact sweep frequencies and test signal level yields at each frequency index `i`:
+
+```text
+Zs(f_i) = Z_short(f_i)
+Yo(f_i) = 1 / (Z_open(f_i) - Z_short(f_i))     [if Z_open overflows (>1e19), Yo = 0]
+Z_dut(f_i) = (Z_meas(f_i) - Zs(f_i)) / (1 - (Z_meas(f_i) - Zs(f_i)) * Yo(f_i))
+```
+
+All calculations use full complex arithmetic (`Z = |Z| ∠ θ`). Do not enable front-panel meter open/short compensation simultaneously with software compensation (use one or the other to avoid double-correction).
+
+---
+
+## 3. Supported Hardware & USB-GPIB Adapter Matrix
+
+The Hioki 3532-50 requires the **Hioki 9518-01 GP-IB interface board** installed in its rear option slot and a GPIB address set on the meter front panel (e.g., address `1` on board `GPIB0`).
+
+| USB / PCI GPIB Adapter | Required Windows Driver | Recommended LCR Sweep Interface Mode | Notes |
+|---|---|---|---|
+| **Keithley KUSB-488 / KUSB-488A / KUSB-488B** | Keithley KUSB-488A driver (Tektronix Support) | **GPIB DLL** (or **VISA** if installed) | Talks directly to `gpib488.dll`; no VISA installation needed. |
+| **National Instruments GPIB-USB-HS, PCI-GPIB, PCIe-GPIB** | NI-488.2 | **GPIB DLL** or **VISA** | Direct `ni4882.dll` / `gpib-32.dll` access or NI-VISA `GPIB0::1::INSTR`. |
+| **Keysight / Agilent 82357B** | Keysight IO Libraries Suite | **VISA** | Connects via VISA resource string `GPIB0::<address>::INSTR`. |
+| **No Hardware / Offline PC** | None | **Simulator (no hardware)** | Built-in physical DUT simulator + CSV importer for external instruments. |
+| **Prologix GPIB-USB / Ethernet** | — | Not currently supported | Planned / virtual COM transport differs from IEEE-488.2 DLL/VISA. |
+
+Built-in diagnostics (**Tools → Check drivers / connection…**) automatically inspect installed DLLs, VISA runtimes, and connected boards when scanning or connecting fails.
+
+---
+
+## 4. Hioki 3532-50 GPIB Command Profile (`lcr_app/instrument/commands_3532_50.json`)
+
+Commands are stored in an editable JSON profile so users can adapt any command string without modifying Python source code or rebuilding the executable (**Tools → Verify command profile on meter** tests every command and checks `*ESR?`):
+
+- **Identification & Status:** `*IDN?`, `*RST`, `*CLS`, `*ESR?`, `:HEADer OFF`
+- **Frequency (42 Hz – 5 MHz):** `:FREQuency {value:.5E}`, query `:FREQuency?`
+- **Signal Level Modes:**
+  - Open-circuit voltage (`V`): `:LEVel V` followed by `:LEVel:VOLTage {value:.4G}`
+  - Constant voltage (`CV`): `:LEVel CV` followed by `:LEVel:CVOLTage {value:.4G}`
+  - Constant current (`CC`): `:LEVel CC` followed by `:LEVel:CCURrent {value:.4G}`
+- **Measurement Speed:** `:SPEEd {FAST|NORMal|SLOW|SLOW2}`
+  - Datasheet gate times: `FAST` = 5 ms, `NORMal` = 21 ms, `SLOW` = 72 ms, `SLOW2` = 140 ms
+  - Practical sweep throughput with auto-ranging (`:RANGe:AUTO ON`) and settling delay: ~0.25–0.6 s/point in `NORMal` mode (~15–30 s for a 51-point sweep)
+- **Meter Averaging:** `:AVERaging {1|2|4|8|16|32|64}` (`1` = averaging off; other integers raise an execution error on the 3532-50)
+- **Trigger & Readout:** `:MEASure:ITEM 5,0` (bit 0 = `|Z|`, bit 2 = `θ`), `:TRIGger EXTernal`, `*TRG`, `:MEASure?`
+- **Overflow Handling:** Values `>= 1e19` are treated as meter overflow (`NaN`). When taking multiple readings per point, overflowed readings are excluded from the mean and standard deviation rather than crashing or corrupting valid readings.
+
+---
+
+## 5. Output File Format (CSV & Excel)
+
+Every sweep auto-saves point-by-point to `YYYYMMDD_HHMMSS_<sample>_<operator>_T<test_no>.csv`:
+
+```csv
+# sample: C100nF
+# operator: JDoe
+# temperature: 25 °C
+# test_number: 3
+# level_mode: V
+# level_value: 0.5
+# speed: NORMal
+# compensation: open+short (20261123_cal.json)
+index,freq_set_Hz,freq_Hz,Z_ohm,theta_deg,Rs_ohm,X_ohm,Ls_H,Cs_F,Rp_ohm,Lp_H,Cp_F,Y_S,G_S,B_S,D,Q,Z_std,theta_std,Z_raw_ohm,theta_raw_deg,timestamp
+0,100,100,15920.2,-89.98,5.56,-15920.2,-25.3379,9.9965e-08,4.558e+07,-25.338,9.9965e-08,6.2813e-05,2.194e-08,6.2813e-05,0.000349,2863.3,0.4,0.002,15918.9,-89.97,2026-11-23T18:10:57
+```
+
+Load directly in Python (`pandas`):
+```python
+import pandas as pd
+df = pd.read_csv("20261123_181057_C100nF_JDoe_T3.csv", comment="#")
+```
+
+---
+
+## 6. Deterministic Dielectric Spectroscopy & AI Literature Comparison (`lcr_app/research/`)
+
+Works on live measurements OR imported CSV files from **any impedance analyzer** (via flexible column mapping for `Cp & D`, `Cs & D`, `Cp & Rp`, `|Z| & θ`, `Z' & Z''`, or `ε' & ε''`).
+
+### Supported Sample Geometries
+1. **Thin-film sandwich (MIM: top electrode / dielectric film / bottom electrode):** `C0 = ε0 · A / d`
+2. **Bulk pellet / parallel-plate disc:** thickness `d`, electrode diameter or overlap area `A`
+3. **Interdigitated electrodes (IDE)**
+4. **Liquid dielectric cell** (empty cell capacitance `C0`)
+
+### Computed Dielectric Quantities
+- Real permittivity: `ε'(ω) = Cp(ω) / C0`
+- Imaginary permittivity (dielectric loss): `ε''(ω) = G(ω) / (ω · C0)`
+- Loss tangent: `tan δ(ω) = ε''(ω) / ε'(ω)`
+- Real AC conductivity: `σ'(ω) = ω · ε0 · ε''(ω) = G(ω) · d / A`
+- Complex electric modulus: `M*(ω) = 1 / ε*(ω) = M'(ω) + j M''(ω)` (suppresses low-frequency electrode polarization artifacts)
+
+### Non-Linear Relaxation & Conductivity Fits
+1. **Havriliak–Negami / Cole–Cole + DC Conductivity:**
+   `ε*(ω) = ε_∞ + Δε / [1 + (jωτ)^a]^b - j · σ_dc / (ε0 · ω)`
+   (Reduces to Cole–Cole when `b = 1`, and ideal Debye relaxation when `a = 1, b = 1`.)
+2. **Jonscher Universal Dielectric Response:**
+   `σ'(ω) = σ_dc + A · ω^n`
+3. **Arrhenius Activation Energy (for >= 3 temperature runs):**
+   Extracts loss-peak relaxation frequencies `f_peak(T)` across temperatures and fits `ln(f_peak)` vs `1 / (k_B · T)` to obtain activation energy `E_a` (in eV).
+
+### 8 Automated Thin-Film Data-Quality Checks
+1. Low-frequency electrode polarization (steep `ε'` upturn + `tan δ` signature)
+2. Series electrode resistance artifact (e.g., ITO sheet resistance creating a false high-frequency loss peak at the `R_series · C_sample` corner frequency)
+3. Fixture stray capacitance vs. geometric sample capacitance ratio
+4. DC leakage / resistive short dominance
+5. Hard short-circuit detection
+6. High-frequency lead inductance resonance (`X > 0` / negative apparent `Cp`)
+7. Non-physical `ε' < 1` geometry warning
+8. Hioki 3532-50 impedance range boundary check
+
+### Privacy-First, Zero-Hallucination AI Literature Workflow
+- Uses a free user-supplied **Google Gemini API key** stored securely in **Windows Credential Manager** (never written to plaintext files).
+- **Explicit Pre-Send Approval:** Displays the exact text payload (sample metadata + compact numeric summary; never raw CSV data) for user approval before any network call.
+- **Open Scientific Databases:** Queries **PubChem** (formula, CAS, SMILES, InChIKey), **OpenAlex**, and **Semantic Scholar**.
+- **Deterministic Verbatim Quote Filter:** Every numerical literature value extracted by the LLM must include the exact supporting sentence from the paper abstract. Deterministic Python code checks that the quoted sentence appears verbatim in the retrieved abstract; if not found, the value is automatically discarded.
+- **Deterministic Crossref DOI Verification:** Every cited DOI is queried against Crossref (`knowledge/_crossref.json`). Unverified or hallucinated references are stripped automatically.
+- **Export Formats:** `report.docx` (Microsoft Word), `report_standalone.html` (single-file embedded figures), `report.html`, `report.md`, and `references.bib`. Also supports **Report without AI** for 100% offline deterministic reporting.
+
+---
+
+## 7. Frequently Asked Technical Questions
+
+### Do I need LabVIEW or NI-VISA to control the Hioki 3532-50 with LCR Sweep?
+No. LCR Sweep is a standalone Windows executable (`LCRSweep.exe`). If you use a Keithley KUSB-488A/B or NI GPIB-USB-HS adapter, LCR Sweep can talk directly to the manufacturer's GPIB DLL (`gpib488.dll` or `ni4882.dll`) without installing NI-VISA or LabVIEW. VISA is also supported for Keysight 82357B and multi-vendor setups.
+
+### Can I use LCR Sweep without owning a Hioki 3532-50?
+Yes. Select **Simulator (no hardware)** to test frequency sweeps on simulated components and Debye/Cole–Cole dielectrics, or open the **Research & Analysis** tab and click **Import other file…** to map CSV columns from Keysight, Zurich Instruments, Wayne Kerr, Novocontrol, Solartron, or any other LCR/impedance analyzer.
+
+### How should I cite LCR Sweep in an academic paper or thesis?
+Cite as: Arshad (`arshadthottappali`), *LCR Sweep: Frequency-Dependent Impedance Measurements and Dielectric Spectroscopy for the Hioki 3532-50* (Version 1.2.1), 2026, https://github.com/arshadthottappali/LCR-meter-.

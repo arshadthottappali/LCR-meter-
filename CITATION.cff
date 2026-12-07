@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+title: "LCR Sweep: Frequency-Dependent Impedance Measurements and Dielectric Spectroscopy with the Hioki 3532-50"
+message: "If you use LCR Sweep in research, teaching, or laboratory reports, please cite it using the metadata below."
+type: software
+authors:
+  - name: "Arshad"
+    alias: "arshadthottappali"
+    website: "https://github.com/arshadthottappali"
+version: "1.2.1"
+date-released: "2026-11-24"
+url: "https://arshadthottappali.github.io/LCR-meter-/"
+repository-code: "https://github.com/arshadthottappali/LCR-meter-"
+abstract: >-
+  LCR Sweep is a Windows desktop application that controls a Hioki 3532-50 LCR HiTESTER
+  over IEEE-488.2 GPIB (42 Hz to 5 MHz) via direct GPIB DLL or VISA, performs point-by-point
+  open/short fixture compensation, logs 14 derived impedance parameters in crash-safe CSV
+  and Excel formats, fits Havriliak-Negami, Cole-Cole, Jonscher, and Arrhenius dielectric
+  models, and generates Crossref-verified literature comparison reports.
+keywords:
+  - LCR meter
+  - Hioki 3532-50
+  - impedance spectroscopy
+  - dielectric spectroscopy
+  - GPIB
+  - IEEE-488
+  - Cole-Cole relaxation
+  - Havriliak-Negami
+  - Keithley KUSB-488A
+  - permittivity
+license: LicenseRef-Proprietary-FreeMeasurementUse

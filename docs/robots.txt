@@ -1,0 +1,79 @@
+# robots.txt for LCR Sweep — https://arshadthottappali.github.io/LCR-meter-/
+# Explicitly permits traditional search engines, Generative Engine Optimization (GEO) crawlers,
+# and LLM grounding / indexing agents.
+
+User-agent: *
+Allow: /
+
+# Major Web Search Crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# AI Search, Grounding & LLM Indexing Crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GoogleOther
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Meta-ExternalFetcher
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+Sitemap: https://arshadthottappali.github.io/LCR-meter-/sitemap.xml
+# LLM Discovery Index (https://llmstxt.org):
+# https://arshadthottappali.github.io/LCR-meter-/llms.txt
+# https://arshadthottappali.github.io/LCR-meter-/llms-full.txt

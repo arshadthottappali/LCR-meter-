@@ -4,6 +4,11 @@ A desktop application for Windows that controls a **Hioki 3532-50 LCR HiTESTER**
 (Keithley **KUSB-488A** USB-GPIB adapter). It sweeps the test frequency (42 Hz to 5 MHz) and records the
 impedance at every point. It plots the results live and saves them as CSV or Excel.
 
+**Website & Live Simulator:** [arshadthottappali.github.io/LCR-meter-](https://arshadthottappali.github.io/LCR-meter-/) ·
+**Online Manual:** [Interactive Manual (19 Ch.)](https://arshadthottappali.github.io/LCR-meter-/manual.html) ·
+**Latest Windows Download:** [Releases](https://github.com/arshadthottappali/LCR-meter-/releases/latest) ·
+**LLM Index:** [`llms.txt`](https://arshadthottappali.github.io/LCR-meter-/llms.txt) / [`llms-full.txt`](https://arshadthottappali.github.io/LCR-meter-/llms-full.txt)
+
 ![screenshot](docs/screenshot.png)
 
 ## What it measures
